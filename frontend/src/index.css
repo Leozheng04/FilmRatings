@@ -1,0 +1,13 @@
+*{
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+/* Color palettes */
+:root{
+  --cool-steel: #88A2AA;
+  --khaki-beige: #ADA296;
+  --salmon: #E2856E;
+  --scarlet-red: #F42C04;
+  --ink-black: #0F1A20;
+}
