@@ -1,8 +1,19 @@
 import styles from "./SideBar.module.css"
 import logo from "../../assets/film-svgrepo-com.svg"
 import { NavLink } from "react-router";
-import { LuHouse, LuStar, LuCalendarDays } from "react-icons/lu"
-
+import {
+    LuHouse,
+    LuStar,
+    LuCalendarDays,
+    LuLayoutGrid,
+    LuSwords,
+    LuPalette,
+    LuDrama,
+    LuWandSparkles,
+    LuHeart,
+    LuRocket,
+    LuEye
+} from "react-icons/lu";
 
 function SideBar(){
     const browses = [
@@ -10,6 +21,16 @@ function SideBar(){
         {name: "Top rated" ,icon: <LuStar/>, path: "top-rated"}, 
         {name: "Newest first", icon: <LuCalendarDays/>, path: "newest-first"} 
     ]
+    const genres = [
+        { name: "All genres", icon: <LuLayoutGrid />, path: "genres" },
+        { name: "Action", icon: <LuSwords />, path: "genres-action" },
+        { name: "Animation", icon: <LuPalette />, path: "genres-animation" },
+        { name: "Drama", icon: <LuDrama />, path: "genres-drama" },
+        { name: "Fantasy", icon: <LuWandSparkles />, path: "genres-fantasy" },
+        { name: "Romance", icon: <LuHeart />, path: "genres-romance" },
+        { name: "Sci-Fi", icon: <LuRocket />, path: "genres-sci-fi" },
+        { name: "Thriller", icon: <LuEye />, path: "genres-thriller" }
+    ];
     return(
         <aside>
             <div className ={styles.logo}>
@@ -36,9 +57,24 @@ function SideBar(){
                         </NavLink>
                     )
                 })}
-
             </nav>
             <span className={styles.label}>GENRES</span>
+            <nav>   
+                {genres.map((link) =>{
+                    return(
+                        <NavLink
+                            key = {link.name}
+                            to = {`/${link.path}`}
+                            className={({ isActive }) =>
+                            isActive ? styles.active : styles.link
+                        }
+                        >
+                            {link.icon}
+                            <span>{link.name}</span>
+                        </NavLink>
+                    )
+                })}
+            </nav>
         </aside>
     )
 }

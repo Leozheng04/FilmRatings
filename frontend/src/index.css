@@ -17,3 +17,6 @@
   /* Sidebar */
   --ink-black: #0F1A20;
 }
+.container{
+  margin-left: 280px;
+}
