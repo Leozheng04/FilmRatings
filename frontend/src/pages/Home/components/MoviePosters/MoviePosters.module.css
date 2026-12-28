@@ -1,0 +1,37 @@
+.posterContainer {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 24px 0 48px;
+    isolation: isolate;
+}
+
+.poster {
+    width: clamp(80px, 28vw, 180px);
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: 14px;
+    border: 1px solid #ffffff20;
+    box-shadow: 0 18px 35px #00000080;
+    user-select: none;
+    transition: transform 0.3s ease;
+}
+
+.left {
+    position: absolute;
+    transform: translate(-79%, 8%) rotate(-13deg) scale(0.91);
+    z-index: 1;
+}
+
+.center {
+    position: relative;
+    z-index: 2;
+}
+
+.right {
+    position: absolute;
+    transform: translate(79%, 8%) rotate(13deg) scale(0.91);
+    z-index: 1;
+}

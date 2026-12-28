@@ -20,6 +20,7 @@ aside{
     letter-spacing: -1px;
     white-space: nowrap;
     color: white;
+    text-decoration: none;
 }
 
 .logoImage {

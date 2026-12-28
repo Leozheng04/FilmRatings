@@ -1,7 +1,7 @@
 import styles from "./SideBar.module.css"
 import logo from "../../assets/film-svgrepo-com.svg"
 import { NavLink } from "react-router";
-import { useState } from "react";
+import { useState, useRef } from "react";
 import {
     LuHouse,
     LuStar,
@@ -41,14 +41,17 @@ function SideBar(){
     return(
         <>
             <aside className = {styles.desktop}>
-                <div className ={styles.logo}>
+                <NavLink 
+                    className ={styles.logo}
+                    to = "/"
+                >
                     <div className ={styles.logoContainer}>
                         <img src={logo} className ={styles.logoImage}/>
                     </div>
                     <div className ={styles.logoContainer}>
                         <span>FilmRating</span><span className = {styles.indexText}>Index</span>
                     </div>
-                </div>
+                </NavLink>
                 <span className ={styles.label}>BROWSE</span>
                 <nav>
                     {browses.map((link) =>{
@@ -84,7 +87,8 @@ function SideBar(){
                     })}
                 </nav>
             </aside>
-            <header className={styles.mobileNavBar}>
+            {/* mobile navbar */}
+            <nav className={styles.mobileNavBar}>
                 <NavLink to="/" className={styles.logoContainer} onClick={() => setToggle(false)}>
                     <img src={logo} className={styles.logoImage} alt="" />
                     <span>FilmRating</span><span className={styles.indexText}>Index</span>
@@ -101,8 +105,7 @@ function SideBar(){
                     }
 
                 </button>
-            </header>
-
+            </nav>
             {toggle &&
                 <nav className = {styles.mobileSideBar}>
                     <span className={styles.label}>BROWSE</span>
