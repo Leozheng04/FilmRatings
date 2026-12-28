@@ -36,7 +36,7 @@ aside{
     color: var(--cool-steel);
     font-size: 0.8rem;
 }
-.link{
+.link , .active{
     color: white;
     text-decoration: none;
     display: flex;

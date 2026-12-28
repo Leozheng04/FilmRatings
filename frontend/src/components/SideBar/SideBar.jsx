@@ -6,9 +6,9 @@ import { LuHouse, LuStar, LuCalendarDays } from "react-icons/lu"
 
 function SideBar(){
     const browses = [
-        {name: "Discover" , icon : < LuHouse/>}, 
-        {name: "Top rated" ,icon: <LuStar/>}, 
-        {name: "Newest first", icon: <LuCalendarDays/>} 
+        {name: "Discover" , icon : < LuHouse/>, path: "discover"}, 
+        {name: "Top rated" ,icon: <LuStar/>, path: "top-rated"}, 
+        {name: "Newest first", icon: <LuCalendarDays/>, path: "newest-first"} 
     ]
     return(
         <aside>
@@ -26,7 +26,7 @@ function SideBar(){
                     return(
                         <NavLink
                             key = {link.name}
-                            to = {`/${link.name}`}
+                            to = {`/${link.path}`}
                             className={({ isActive }) =>
                             isActive ? styles.active : styles.link
                         }
