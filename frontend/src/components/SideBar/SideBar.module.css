@@ -1,5 +1,38 @@
-nav{
+aside{
     width: 280px;
     height: 100dvh;
-    background-color: black;
+    background-color: var(--ink-black);
+    padding: 18px;
+    border-right: 1px solid #88A2AA30;
+}
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 88px;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    white-space: nowrap;
+    color: white;
+}
+
+.logoImage {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+}
+.logo .indexText{
+    color: var(--salmon);
+}
+
+.logoContainer{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 0;
+}
+.label{
+    color: var(--cool-steel);
+    font-size: 0.8rem;
 }

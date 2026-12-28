@@ -1,12 +1,45 @@
 import styles from "./SideBar.module.css"
-function SideBar(){
-    return(
-        <nav>
-            <div className ="logo">
-                
-            </div>
+import logo from "../../assets/film-svgrepo-com.svg"
+import { NavLink } from "react-router";
+import { LuHouse, LuStar, LuCalendarDays } from "react-icons/lu"
 
-        </nav>
+
+function SideBar(){
+    const links = [
+        {name: "Discover" , icon : < LuHouse/>}, 
+        {name: "Top rated" ,icon: <LuStar/>}, 
+        {name: "Newest first", icon: <LuCalendarDays/>} 
+    ]
+    return(
+        <aside>
+            <div className ={styles.logo}>
+                <div className ={styles.logoContainer}>
+                    <img src={logo} className ={styles.logoImage}/>
+                </div>
+                <div className ={styles.logoContainer}>
+                    <span>FilmRating</span><span className = {styles.indexText}>Index</span>
+                </div>
+            </div>
+            <span className ={styles.label}>BROWSE</span>
+            <nav>   
+                {links.map((link) =>{
+                    return(
+                        <NavLink
+                            key = {link.name}
+                            to = {`/${link.name}`}
+                            className={({ isActive }) =>
+                            isActive ? styles.active : styles.link
+                        }
+                        >
+                            {link.icon}
+                            <span>{link.name}</span>
+                        </NavLink>
+                    )
+                })}
+
+            </nav>
+            <span className={styles.label}>GENRES</span>
+        </aside>
     )
 }
 export default SideBar;
