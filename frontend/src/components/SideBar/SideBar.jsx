@@ -5,7 +5,7 @@ import { LuHouse, LuStar, LuCalendarDays } from "react-icons/lu"
 
 
 function SideBar(){
-    const links = [
+    const browses = [
         {name: "Discover" , icon : < LuHouse/>}, 
         {name: "Top rated" ,icon: <LuStar/>}, 
         {name: "Newest first", icon: <LuCalendarDays/>} 
@@ -22,7 +22,7 @@ function SideBar(){
             </div>
             <span className ={styles.label}>BROWSE</span>
             <nav>   
-                {links.map((link) =>{
+                {browses.map((link) =>{
                     return(
                         <NavLink
                             key = {link.name}
