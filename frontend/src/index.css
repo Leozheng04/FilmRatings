@@ -21,4 +21,14 @@
   margin-left: 280px;
   background-color: var(--ink-black);
   min-height: 100dvh;
+  position: relative;
+}
+@media (max-width: 1023px) {
+  :root {
+    --mobile-header-height: 56px;
+  }
+  .container {
+    min-height: calc(100dvh - var(--mobile-header-height));
+    margin: 0;
+  }
 }

@@ -1,6 +1,7 @@
 import styles from "./SideBar.module.css"
 import logo from "../../assets/film-svgrepo-com.svg"
 import { NavLink } from "react-router";
+import { useState } from "react";
 import {
     LuHouse,
     LuStar,
@@ -12,14 +13,16 @@ import {
     LuWandSparkles,
     LuHeart,
     LuRocket,
-    LuEye
+    LuEye,
+    LuMenu,
+    LuX
 } from "react-icons/lu";
 
 function SideBar(){
     const browses = [
-        {name: "Discover" , icon : < LuHouse/>, path: "discover"}, 
-        {name: "Top rated" ,icon: <LuStar/>, path: "top-rated"}, 
-        {name: "Newest first", icon: <LuCalendarDays/>, path: "newest-first"} 
+        {name: "Discover" , icon : < LuHouse/>, path: "discover"},
+        {name: "Top rated" ,icon: <LuStar/>, path: "top-rated"},
+        {name: "Newest first", icon: <LuCalendarDays/>, path: "newest-first"}
     ]
     const genres = [
         { name: "All genres", icon: <LuLayoutGrid />, path: "genres" },
@@ -31,51 +34,112 @@ function SideBar(){
         { name: "Sci-Fi", icon: <LuRocket />, path: "genres-sci-fi" },
         { name: "Thriller", icon: <LuEye />, path: "genres-thriller" }
     ];
+    const [toggle, setToggle] = useState(false)
+    const handleToggle = () =>{
+        setToggle((prev) => !prev)
+    }
     return(
-        <aside>
-            <div className ={styles.logo}>
-                <div className ={styles.logoContainer}>
-                    <img src={logo} className ={styles.logoImage}/>
+        <>
+            <aside className = {styles.desktop}>
+                <div className ={styles.logo}>
+                    <div className ={styles.logoContainer}>
+                        <img src={logo} className ={styles.logoImage}/>
+                    </div>
+                    <div className ={styles.logoContainer}>
+                        <span>FilmRating</span><span className = {styles.indexText}>Index</span>
+                    </div>
                 </div>
-                <div className ={styles.logoContainer}>
-                    <span>FilmRating</span><span className = {styles.indexText}>Index</span>
-                </div>
-            </div>
-            <span className ={styles.label}>BROWSE</span>
-            <nav>   
-                {browses.map((link) =>{
-                    return(
-                        <NavLink
-                            key = {link.name}
-                            to = {`/${link.path}`}
-                            className={({ isActive }) =>
-                            isActive ? styles.active : styles.link
-                        }
-                        >
-                            {link.icon}
-                            <span>{link.name}</span>
-                        </NavLink>
-                    )
-                })}
-            </nav>
-            <span className={styles.label}>GENRES</span>
-            <nav>   
-                {genres.map((link) =>{
-                    return(
-                        <NavLink
-                            key = {link.name}
-                            to = {`/${link.path}`}
-                            className={({ isActive }) =>
-                            isActive ? styles.active : styles.link
-                        }
-                        >
-                            {link.icon}
-                            <span>{link.name}</span>
-                        </NavLink>
-                    )
-                })}
-            </nav>
-        </aside>
+                <span className ={styles.label}>BROWSE</span>
+                <nav>
+                    {browses.map((link) =>{
+                        return(
+                            <NavLink
+                                key = {link.name}
+                                to = {`/${link.path}`}
+                                className={({ isActive }) =>
+                                isActive ? styles.active : styles.link
+                            }
+                            >
+                                {link.icon}
+                                <span>{link.name}</span>
+                            </NavLink>
+                        )
+                    })}
+                </nav>
+                <span className={styles.label}>GENRES</span>
+                <nav>
+                    {genres.map((link) =>{
+                        return(
+                            <NavLink
+                                key = {link.name}
+                                to = {`/${link.path}`}
+                                className={({ isActive }) =>
+                                isActive ? styles.active : styles.link
+                            }
+                            >
+                                {link.icon}
+                                <span>{link.name}</span>
+                            </NavLink>
+                        )
+                    })}
+                </nav>
+            </aside>
+            <header className={styles.mobileNavBar}>
+                <NavLink to="/" className={styles.logoContainer} onClick={() => setToggle(false)}>
+                    <img src={logo} className={styles.logoImage} alt="" />
+                    <span>FilmRating</span><span className={styles.indexText}>Index</span>
+                </NavLink>
+                <button
+                    className = {styles.hamburgerMenu}
+                    onClick={handleToggle}
+                    aria-expanded={toggle}
+                    aria-label={toggle ? "Close menu" : "Open menu"}
+                >
+                    {toggle ?
+                        <LuX className = {styles.hamburgerMenuIcon}/>
+                        :<LuMenu className = {styles.hamburgerMenuIcon}/>
+                    }
+
+                </button>
+            </header>
+
+            {toggle &&
+                <nav className = {styles.mobileSideBar}>
+                    <span className={styles.label}>BROWSE</span>
+                    {browses.map((link) =>{
+                        return(
+                            <NavLink
+                                key = {link.name}
+                                onClick={() => setToggle(false)}
+                                to = {`/${link.path}`}
+                                className={({ isActive }) =>
+                                isActive ? styles.active : styles.link
+                            }
+                            >
+                                {link.icon}
+                                <span>{link.name}</span>
+                            </NavLink>
+                        )
+                    })}
+                    <span className={styles.label}>GENRES</span>
+                    {genres.map((link) =>{
+                        return(
+                            <NavLink
+                                key = {link.name}
+                                onClick={() => setToggle(false)}
+                                to = {`/${link.path}`}
+                                className={({ isActive }) =>
+                                isActive ? styles.active : styles.link
+                            }
+                            >
+                                {link.icon}
+                                <span>{link.name}</span>
+                            </NavLink>
+                        )
+                    })}
+                </nav>
+            }
+        </>
     )
 }
 export default SideBar;
