@@ -19,4 +19,6 @@
 }
 .container{
   margin-left: 280px;
+  background-color: var(--ink-black);
+  min-height: 100dvh;
 }
